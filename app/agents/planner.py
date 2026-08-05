@@ -88,7 +88,7 @@ class PlannerNode:
             logger.warning(f"Planner LLM JSON generation failed: {str(e)}. Using fallback heuristic planner.")
             # Fallback heuristic planner
             lower_msg = user_msg.lower()
-            if any(k in lower_msg for k in ["escalate", "manager", "human", "agent", "representative", "talk"]):
+            if any(k in lower_msg for k in ["escalate", "manager", "human", "agent", "representative", "talk", "damaged", "defective", "broken", "lost"]):
                 intent = "human_escalation"
                 requires_tool = True
                 tool_calls.append({
@@ -96,9 +96,13 @@ class PlannerNode:
                     "arguments": {
                         "customer_issue": user_msg,
                         "order_id": active_order_id,
-                        "reason": "customer_requested_human"
+                        "reason": "customer_reported_damaged_or_lost_parcel"
                     }
                 })
+            elif "policy" in lower_msg or "window" in lower_msg or "shipping" in lower_msg or "how long" in lower_msg:
+                intent = "policy_query"
+                requires_tool = True
+                tool_calls.append({"tool": "policy_search", "arguments": {"query": user_msg}})
             elif "exchange" in lower_msg or "size" in lower_msg:
                 intent = "exchange_inquiry"
                 requires_tool = True
@@ -113,10 +117,6 @@ class PlannerNode:
                     "tool": "check_return_eligibility",
                     "arguments": {"order_id": active_order_id}
                 })
-            elif "policy" in lower_msg or "window" in lower_msg or "shipping" in lower_msg or "refund" in lower_msg or "how long" in lower_msg:
-                intent = "policy_query"
-                requires_tool = True
-                tool_calls.append({"tool": "policy_search", "arguments": {"query": user_msg}})
             elif active_order_id or ("order" in lower_msg or "status" in lower_msg or "where" in lower_msg or "track" in lower_msg or "check" in lower_msg):
                 intent = "order_status"
                 requires_tool = True

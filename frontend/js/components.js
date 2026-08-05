@@ -67,18 +67,20 @@ function renderRichCards(text, toolsUsed = []) {
   let cardHtml = '';
 
   // 1. Order Status Card detection
-  if (toolsUsed.includes('order_lookup') || /order\s+(TR-\d{4})/i.test(text)) {
+  if (toolsUsed.includes('order_lookup')) {
     const orderMatch = text.match(/TR-\d{4}/i);
     const orderId = orderMatch ? orderMatch[0].toUpperCase() : 'TR-XXXX';
 
-    let status = 'In Progress';
+    let status = 'In Transit';
     let badgeClass = 'badge-in_transit';
-    if (/delivered/i.test(text)) {
-      status = 'Delivered';
-      badgeClass = 'badge-delivered';
-    } else if (/in transit/i.test(text)) {
+
+    // Evaluate negative phrases ("not been delivered", "still 'in_transit'", "in transit") first
+    if (/not\s+(yet\s+)?delivered|not\s+been\s+delivered|still\s+['"]?in_transit['"]?|in\s+transit/i.test(text)) {
       status = 'In Transit';
       badgeClass = 'badge-in_transit';
+    } else if (/status\s+is\s+['"]?delivered['"]?|has\s+been\s+delivered|order\s+is\s+delivered/i.test(text)) {
+      status = 'Delivered';
+      badgeClass = 'badge-delivered';
     } else if (/delayed/i.test(text)) {
       status = 'Delayed';
       badgeClass = 'badge-delayed';

@@ -15,10 +15,12 @@ async def search_policy(payload: PolicySearchRequest) -> PolicySearchResponse:
     Search policy vector database for matching policy context chunks.
     Pure retrieval test endpoint (no LLM generation).
     """
-    results = policy_service.retrieve_policy_context(
-        question=payload.query,
-        top_k=payload.top_k or 3,
-    )
-
-    items = [PolicySearchResultItem(text=r["text"], source=r["source"]) for r in results]
-    return PolicySearchResponse(results=items)
+    try:
+        results = policy_service.retrieve_policy_context(
+            question=payload.query,
+            top_k=payload.top_k or 3,
+        )
+        items = [PolicySearchResultItem(text=r["text"], source=r["source"]) for r in results]
+        return PolicySearchResponse(results=items)
+    except Exception:
+        return PolicySearchResponse(results=[])

@@ -33,13 +33,16 @@ class PolicyRetriever:
 
         logger.info(f"Retrieving top {top_k} policy context chunks for question: '{question[:60]}...'")
 
-        # 1. Generate query embedding vector
-        query_vector = self.embedder.generate_embedding(question)
+        try:
+            # 1. Generate query embedding vector
+            query_vector = self.embedder.generate_embedding(question)
 
-        # 2. Perform Qdrant similarity search
-        hits = self.vector_db.search_similarity(query_vector=query_vector, top_k=top_k)
-
-        return hits
+            # 2. Perform Qdrant similarity search
+            hits = self.vector_db.search_similarity(query_vector=query_vector, top_k=top_k)
+            return hits
+        except Exception as e:
+            logger.warning(f"Policy vector retrieval notice ({str(e)}). Returning empty hits.")
+            return []
 
 
 # Module Singleton Instance
