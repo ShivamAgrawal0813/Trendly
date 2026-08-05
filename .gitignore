@@ -1,0 +1,62 @@
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments & Packages
+.venv/
+env/
+venv/
+ENV/
+
+# Environment Configuration & Secrets
+.env
+.env.local
+.env.*.local
+
+# Testing, Coverage & Cache
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# Local Data Caches & Runtime Metadata
+data/policy_index_metadata.json
+
+# Demo, Scratch & Presentation Artifacts
+DEMO_SCRIPT.md
+EVALUATION_REPORT.md
+FINAL_CHECKLIST.md
+
+*.tmp
+scratch/
+
+# IDE, Editors & OS Files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+uv.lock
+

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trendly — AI Customer Support Workspace</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation for Past Conversations -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <div class="brand-avatar">T</div>
+                    <span class="brand-name">Trendly AI</span>
+                </div>
+                <button type="button" class="new-chat-btn" id="newChatBtn" title="Start New Conversation">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>New Chat</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section-title">Past Conversations</div>
+            <div class="sessions-list" id="sessionsList">
+                <!-- Dynamically populated session history items -->
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <span class="user-name">Support Workspace</span>
+                        <span class="user-role">Trendly Customer Portal</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Content Area -->
+        <main class="chat-main">
+            <!-- Header Bar -->
+            <header class="chat-header">
+                <div class="header-left">
+                    <button type="button" class="sidebar-toggle-btn" id="sidebarToggle" title="Toggle Sidebar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div class="header-brand-info">
+                        <h1>Trendly Support Assistant</h1>
+                        <span class="status-indicator"><span class="status-dot"></span> Online</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <span class="session-badge" id="sessionBadge">Session: sess_...</span>
+                    <button type="button" class="clear-btn" id="clearSessionBtn">Clear Active Chat</button>
+                </div>
+            </header>
+
+            <!-- Quick Actions Bar -->
+            <div class="quick-actions-bar">
+                <button type="button" class="quick-btn" data-prompt="Where is order TR-4530?">
+                    📦 Track Order
+                </button>
+                <button type="button" class="quick-btn" data-prompt="Can I return order TR-4530?">
+                    ↩ Return Item
+                </button>
+                <button type="button" class="quick-btn" data-prompt="I need to exchange size for order TR-4528">
+                    🔄 Size Exchange
+                </button>
+                <button type="button" class="quick-btn" data-prompt="What is your 30-day return policy?">
+                    📖 Return Policy
+                </button>
+                <button type="button" class="quick-btn" data-prompt="I need to speak to a human support agent">
+                    👤 Human Agent
+                </button>
+            </div>
+
+            <!-- Scrollable Chat Window Area -->
+            <div class="chat-body" id="chatWindow">
+                <div class="message assistant-message">
+                    <div class="message-content">
+                        <p>Hello! Welcome to <strong>Trendly Customer Support</strong>. 👋</p>
+                        <p>I can help you track orders, check return or size exchange eligibility, explain official policy rules, or connect you with human support.</p>
+                    </div>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+
+            <!-- Footer / Message Input Bar -->
+            <footer class="chat-footer">
+                <form id="chatForm" class="input-container">
+                    <input 
+                        type="text" 
+                        id="userMessage" 
+                        class="chat-input"
+                        placeholder="Type your message here (e.g. Where is my order TR-4530?)..." 
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" id="sendBtn" class="send-button" title="Send Message">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Frontend Script Modules -->
+    <script src="js/api.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
